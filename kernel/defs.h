@@ -184,3 +184,8 @@ void            virtio_disk_intr(void);
 
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x) / sizeof((x)[0]))
+// sem.c
+void            seminit(void);
+int             sem_open(int);
+int             sem_wait(int);
+int             sem_post(int);

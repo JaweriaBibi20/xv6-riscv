@@ -26,9 +26,11 @@ main()
     plicinithart();     // ask PLIC for device interrupts
     binit();            // buffer cache
     iinit();            // inode table
+    seminit();       // semaphore table
     fileinit();         // file table
     virtio_disk_init(); // emulated hard disk
     userinit();         // first user process
+
 
     __atomic_store_n(&started, 1, __ATOMIC_RELEASE);
   } else {

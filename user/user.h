@@ -25,7 +25,9 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
-
+int sem_open(int);
+int sem_wait(int);
+int sem_post(int);
 // ulib.c
 int stat(const char *, struct stat *);
 char *strcpy(char *, const char *);

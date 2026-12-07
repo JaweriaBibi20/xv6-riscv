@@ -110,3 +110,26 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+uint64
+sys_sem_open(void)
+{
+  int init_val;
+  argint(0, &init_val);
+  return sem_open(init_val);
+}
+
+uint64
+sys_sem_wait(void)
+{
+  int sem_id;
+  argint(0, &sem_id);
+  return sem_wait(sem_id);
+}
+
+uint64
+sys_sem_post(void)
+{
+  int sem_id;
+  argint(0, &sem_id);
+  return sem_post(sem_id);
+}
