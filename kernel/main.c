@@ -16,6 +16,8 @@ main()
     printk("\n");
     printk("xv6 kernel is booting\n");
     printk("\n");
+    printkinit();
+    kloginit();
     kinit();            // physical page allocator
     kvminit();          // create kernel page table
     kvminithart();      // turn on paging

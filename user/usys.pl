@@ -46,3 +46,4 @@ entry("sync");
 entry("sem_open");
 entry("sem_wait");
 entry("sem_post");
+entry("dmesg");

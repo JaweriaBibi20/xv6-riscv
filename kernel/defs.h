@@ -189,3 +189,8 @@ void            seminit(void);
 int             sem_open(int);
 int             sem_wait(int);
 int             sem_post(int);
+
+// klog.c
+void            kloginit(void);
+void            klogputc(int);
+int             klogread(char*, int);

@@ -110,6 +110,7 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
 uint64
 sys_sem_open(void)
 {
@@ -132,4 +133,32 @@ sys_sem_post(void)
   int sem_id;
   argint(0, &sem_id);
   return sem_post(sem_id);
+}
+
+uint64
+sys_dmesg(void)
+{
+  uint64 addr;
+  int max;
+  char kbuf[512];
+  int n;
+  struct proc *p = myproc();
+
+  argaddr(0, &addr);
+  argint(1, &max);
+
+  if (max < 0)
+    return -1;
+  if (max == 0)
+    return 0;
+
+  int cap = (max < (int)sizeof(kbuf)) ? max : (int)sizeof(kbuf);
+  n = klogread(kbuf, cap);
+  if (n <= 0)
+    return n;
+
+  if (copyout(p->pagetable, p->sz, addr, kbuf, (uint64)n) < 0)
+    return -1;
+
+  return n;
 }

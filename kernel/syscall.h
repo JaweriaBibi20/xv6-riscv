@@ -24,3 +24,4 @@
 #define SYS_sem_open  23
 #define SYS_sem_wait  24
 #define SYS_sem_post  25
+#define SYS_dmesg  26

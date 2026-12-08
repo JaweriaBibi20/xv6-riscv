@@ -23,6 +23,13 @@ static struct {
   struct spinlock lock;
 } pr;
 
+static void
+klog_emit(int c)
+{
+  consputc(c);
+  klogputc(c);
+}
+
 static char digits[] = "0123456789abcdef";
 
 static void
@@ -46,17 +53,17 @@ printint(long long xx, int base, int sign)
     buf[i++] = '-';
 
   while (--i >= 0)
-    consputc(buf[i]);
+    klog_emit(buf[i]);
 }
 
 static void
 printptr(uint64 x)
 {
   int i;
-  consputc('0');
-  consputc('x');
+  klog_emit('0');
+  klog_emit('x');
   for (i = 0; i < (sizeof(uint64) * 2); i++, x <<= 4)
-    consputc(digits[x >> (sizeof(uint64) * 8 - 4)]);
+    klog_emit(digits[x >> (sizeof(uint64) * 8 - 4)]);
 }
 
 // Print to the console.
@@ -73,7 +80,7 @@ printk(char *fmt, ...)
   va_start(ap, fmt);
   for (i = 0; (cx = fmt[i] & 0xff) != 0; i++) {
     if (cx != '%') {
-      consputc(cx);
+      klog_emit(cx);
       continue;
     }
     i++;
@@ -110,20 +117,20 @@ printk(char *fmt, ...)
     } else if (c0 == 'p') {
       printptr(va_arg(ap, uint64));
     } else if (c0 == 'c') {
-      consputc(va_arg(ap, uint));
+      klog_emit(va_arg(ap, uint));
     } else if (c0 == 's') {
       if ((s = va_arg(ap, char *)) == 0)
         s = "(null)";
       for (; *s; s++)
-        consputc(*s);
+        klog_emit(*s);
     } else if (c0 == '%') {
-      consputc('%');
+      klog_emit('%');
     } else if (c0 == 0) {
       break;
     } else {
       // Print unknown % sequence to draw attention.
-      consputc('%');
-      consputc(c0);
+      klog_emit('%');
+      klog_emit(c0);
     }
   }
   va_end(ap);
