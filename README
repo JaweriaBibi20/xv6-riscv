@@ -46,3 +46,19 @@ You will need a RISC-V "newlib" tool chain from
 https://github.com/riscv/riscv-gnu-toolchain, and qemu compiled for
 riscv64-softmmu.  Once they are installed, and in your shell
 search path, you can run "make qemu".
+ADDED MODULES & EXTENSIONS
+
+1. Counting Semaphores in xv6
+   - Implements kernel-level counting semaphores (`kernel/sem.c`) and
+     associated system calls / user-space interface (`user/sync.c` and
+     test/producer-consumer utilities such as `user/prodcons.c`).
+   - Supports synchronization across concurrent processes in xv6-riscv.
+
+2. `dmesg` Kernel Log Syscall & User Utility
+   - Implements a spinlock-protected ring buffer (`kernel/klog.c`) hooked
+     into `printk` (`kernel/printk.c`) to capture kernel log output.
+   - Exposes the `dmesg` system call (`sys_dmesg` in `kernel/sysproc.c`)
+     safely copying log bytes to user space via `copyout` with bounded
+     stack buffers.
+   - Provides the `user/dmesg.c` user-space command to read and display
+     captured kernel logs inside the xv6 shell (`$ dmesg`).
